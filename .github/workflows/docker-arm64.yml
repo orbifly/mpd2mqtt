@@ -4,6 +4,11 @@ on:
   push:
     branches: [ main ]
 
+env:
+  IMAGE_NAME: ${{ github.repository }}
+  REPO_NAME: ${{ github.event.repository.name }}
+
+
 jobs:
   build-and-push:
     # Nativer ARM64-Runner – no QEMU needed
@@ -28,4 +33,4 @@ jobs:
           context: .
           push: false
           platforms: linux/arm64
-          tags: ${{ secrets.DOCKERHUB_USERNAME }}/dein-image-name:latest
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/${{ env.REPO_NAME }}:latest
