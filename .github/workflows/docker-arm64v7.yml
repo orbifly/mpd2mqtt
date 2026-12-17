@@ -10,6 +10,7 @@ env:
 
 jobs:
   build-and-push:
+    #Build runs on x68 or amd64 architecture but uses QEMU
     runs-on: ubuntu-24.04
 
     steps:
@@ -37,4 +38,4 @@ jobs:
           platforms: linux/arm/v7
           push: true
           tags: |
-            ${{ env.IMAGE_NAME }}:latest-armv7
+            ${{ secrets.DOCKERHUB_USERNAME }}/${{ env.REPO_NAME }}:latest-armv7
