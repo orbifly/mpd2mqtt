@@ -1,10 +1,15 @@
 # https://docs.docker.com/get-started/part2/#define-a-container-with-a-dockerfile
 
 # Use an official image including 'apt' and 'bash' as parent
-FROM debian:latest
+FROM debian:13-slim
 
 # Upgrade and add some software we need: mpc and mqtt client
-RUN apt update && apt -y upgrade; apt install -y mpc iputils-ping jq mosquitto-clients; apt autoremove -y; rm -rf /var/lib/apt/lists/*
+RUN apt update && \
+    apt -y upgrade && \
+    apt install -y --no-install-recommends mpc iputils-ping jq mosquitto-clients && \
+    apt autoremove -y && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
 
 # Set the working directory to /mpd2mqtt
 WORKDIR /mpd2mqtt
